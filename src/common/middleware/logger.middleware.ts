@@ -1,10 +1,24 @@
-import { Request, Response, NextFunction } from 'express';
+import { Injectable, NestMiddleware } from "@nestjs/common";
+import { NextFunction, Request, Response } from "express";
 
-export function logger(req: Request, res: Response, next: NextFunction) {
-  const time = new Date().toISOString();
-//   console.log(`[${time}] ${req.method} ${req.originalUrl}`);
-  console.log(
-    `\x1b[36m[${time}]\x1b[0m \x1b[33m${req.method}\x1b[0m ${req.originalUrl}`,
-  );
-  next();
+/*
+A class-based middleware in NestJS is a class that:
+  * Implements the NestMiddleware interface.
+  * Has a use(req, res, next) method.
+  * Can use NestJS decorators like @Injectable() — enabling dependency injection (unlike functional middleware).
+*/
+
+@Injectable()
+export class LoggerClassMiddleware implements NestMiddleware{
+  use(req: Request, res: Response, next: NextFunction){
+    const start = Date.now();
+    const now = new Date().toISOString();
+    res.on('finish', () => {
+      const duration = Date.now() - start;
+      console.log(
+        `[${now}] ${req.method} ${req.originalUrl} - ${res.statusCode} (${duration}ms)`,
+      );
+    });
+    next();
+  }
 }
