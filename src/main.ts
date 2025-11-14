@@ -6,6 +6,8 @@ import compression from 'compression'
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet'
 import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv'
+dotenv.config()
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -16,11 +18,12 @@ async function bootstrap() {
   app.use(cookieParser())
   app.use(
     rateLimit({
-      windowMs: 60 * 1000, // 1 minute
-      max: 1000,
+      windowMs: 60 * 1000,
+      max: 5000,
     }),
   );
 
   await app.listen(process.env.PORT ?? 3000);
 }
+
 bootstrap();

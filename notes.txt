@@ -1,0 +1,7 @@
+✔ PrismaService goes in providers:
+✔ PrismaModule goes in imports:
+✔ Only modules go in imports
+
+
+DTO means Data Transfer Object it's class validator 
+DTOs describe incoming request data
